@@ -13,9 +13,13 @@
   font-family: var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
-/* With an own logo the split panel shows the logo instead of the name;
-   keep the instance name under the heading so "Oxalis Task" stays visible. */
-.auth-split .login-instance { display: block; }
+/* With an own logo Flowplan's split panel leaves the name out. brand-patch.mjs
+   adds it: icon and "Oxalis Task" in one row, the attribution below. Narrow
+   screens have no panel; there the name stays under the heading. */
+.auth-panel-own { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px; }
+.auth-panel-own .auth-panel-made { grid-column:1 / -1; justify-self:start; }
+/* Keep the tagline on two lines: the panel is 45% wide with 96px padding. */
+.auth-split .auth-panel-line { font-size:clamp(26px, calc(3.7vw - 8px), 52px); line-height:1.15; }
 a.auth-panel-made { color:inherit; text-decoration:underline; text-underline-offset:2px; }
 
 /* Oxalis Cyberpink: data uses a desaturated accent, not the vivid action

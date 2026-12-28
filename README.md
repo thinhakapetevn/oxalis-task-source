@@ -16,7 +16,7 @@ image.
 ## Build
 
 ```sh
-docker build -t oxalis-task:dense25 ./dense
+docker build -t oxalis-task:dense27 ./dense
 ```
 
 The Dockerfile starts from the digest above, applies the patches to the built
@@ -27,6 +27,8 @@ app, and adds `InterTabular.woff2` to `public/fonts/`.
 - `dense/dense.css`: dense tables, status icons, dashboard summary, login font.
 - `dense/patch.mjs` and `dense/view-patch.mjs`: build-time patches.
 - `dense/i18n-vi.mjs` and `dense/vi.json`: Vietnamese UI.
+- `dense/brand-patch.mjs`: page titles, login brand row and tagline, link to
+  Flowplan; renames changed browser chunks.
 - `dense/hub.mjs`, `dense/status-patch.mjs`, `dense/animals.mjs`: dashboard,
   status and avatar patches.
 - `dense/InterTabular.woff2`: Inter v4.1 with tabular figures frozen (OFL;
