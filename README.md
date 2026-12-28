@@ -16,7 +16,7 @@ image.
 ## Build
 
 ```sh
-docker build -t oxalis-task:dense19 ./dense
+docker build -t oxalis-task:dense23 ./dense
 ```
 
 The Dockerfile starts from the digest above, applies the patches to the built
