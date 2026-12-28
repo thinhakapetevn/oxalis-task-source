@@ -16,6 +16,7 @@
 /* With an own logo the split panel shows the logo instead of the name;
    keep the instance name under the heading so "Oxalis Task" stays visible. */
 .auth-split .login-instance { display: block; }
+a.auth-panel-made { color:inherit; text-decoration:underline; text-underline-offset:2px; }
 
 /* Oxalis Cyberpink: data uses a desaturated accent, not the vivid action
    accent and not accent-soft (1.19:1 on white, too weak for chart marks).
