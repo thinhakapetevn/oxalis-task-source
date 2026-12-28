@@ -9,6 +9,9 @@ const pairs = [
   ["· Flowplan", "· Oxalis Task"],
   ['title:"Flowplan"', 'title:"Oxalis Task"'],
   ['??"Flowplan"', '??"Oxalis Task"'],
+  // The workspace tab title falls back to the product name for a person
+  // with a single workspace (lib/tab-title.ts).
+  [':"")||"Flowplan"', ':"")||"Oxalis Task"'],
 ];
 
 const authSpan = '(0,b.jsx)("span",{className:"auth-panel-made",children:l("Mit Flowplan","Made with Flowplan")})';
