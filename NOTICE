@@ -1,0 +1,19 @@
+Oxalis Task
+===========
+
+Oxalis Task is a modified, self-hosted version of Flowplan.
+
+Upstream:
+  Flowplan — https://github.com/yannicschuller/flowplan
+  Copyright (C) Yannic Schuller and contributors
+  License: GNU Affero General Public License v3.0 only (AGPL-3.0-only)
+
+This repository:
+  Contains the build-time modifications applied to the pinned upstream image.
+  Corresponding source: this repository plus the upstream Flowplan source
+  named in SOURCE.md.
+  License: AGPL-3.0-only (see LICENSE).
+
+The upstream copyright notice, the AGPL-3.0 license text and the third-party
+notices remain in force. The product name and branding were changed; the
+software is not presented as the original Flowplan project.

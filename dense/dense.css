@@ -1,0 +1,177 @@
+/* Inter Tabular for the sign-in pages. Workspace fonts only exist after
+   sign-in, so the login screen needs its own copy of the same OFL font. */
+@font-face {
+  font-family: "Inter Tabular";
+  src: url("/fonts/InterTabular.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.login {
+  --font-ui: "Inter Tabular", "Inter Variable", "Inter", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Tabular", "Inter Variable", "Inter", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Oxalis Cyberpink: data uses a desaturated accent, not the vivid action
+   accent and not accent-soft (1.19:1 on white, too weak for chart marks).
+   The vivid accent stays on links, buttons, focus and selected states. */
+:root { --chart-1: #a35c75; }
+[data-theme="dark"] { --chart-1: #d9a1b3; }
+
+.ox-summary-row {
+  display:grid; grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));
+  align-items:center; min-height:34px; gap:8px; border-bottom:1px solid var(--border);
+  font-variant-numeric:tabular-nums; color:inherit; text-decoration:none;
+}
+.ox-summary-row span { overflow-wrap:anywhere; }
+.ox-summary-row span:not(:first-child) { text-align:right; padding-right:4px; }
+/* Data bars use the chart colour, not the brand accent (OSDL 75). */
+.ox-summary-row [style] { background:linear-gradient(to right, color-mix(in srgb, var(--chart-1) 18%, transparent) var(--bar), transparent var(--bar)); }
+.ox-summary-row:first-child { font-size:.9em; color:var(--secondary); }
+.ox-summary-row .ox-late { font-weight:600; color:var(--blue); }
+a.ox-summary-row:hover span:first-child { text-decoration:underline; }
+.ox-summary nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; font-size:.9em; }
+@media(max-width:620px) {
+  .ox-summary-row { gap:3px; font-size:12px; min-height:44px; }
+  .ox-summary-row:first-child { font-size:11px; }
+}
+/* The number's line box is 2px taller than the tile body; Flowplan's
+   overflow-x:auto then adds an inner scrollbar to every KPI card. */
+.dashboard-tile.type-number .dashboard-tile-body { overflow: visible; }
+/* Oxalis: dense tables on desktop; touch devices keep Flowplan's sizes. */
+@media (min-width: 901px) and (pointer: fine) {
+  .data-table.configurable-table tbody td { height: 32px; padding: 2px 8px; vertical-align: middle; }
+  .data-table.configurable-table thead th { height: 32px; padding: 4px 8px; }
+  .data-table .database-group-header { min-height: 32px; padding: 1px 8px; }
+  .data-table.configurable-table tbody .row-selection-controls, .data-table.configurable-table tbody .row-selection-controls > * { min-height: 0; height: 24px; }
+  .page-content { padding: 20px 40px 40px; }
+  .compact-page-head { min-width: min(100%, 326px); }
+  .compact-page-title { min-width: min(100%, 320px); }
+  .page-content.database-page { padding: 16px 32px 40px; }
+  .document-editor .linked-database { margin: 4px 0 16px; padding-block: 4px; }
+
+  /* Flowplan sets the sum of saved widths inline. Keep that as the scroll
+     width, giving spare desktop space to the first data column only. */
+  .data-table.configurable-table { min-width: 100%; }
+  .configurable-table.with-selection > colgroup > col:nth-child(2),
+  .configurable-table:not(.with-selection) > colgroup > col:first-child { width: auto !important; }
+
+  /* Checkbox column: 40px (Flowplan: 76px). The drag handle lies over the
+     free strip left of the checkbox and shows on hover or keyboard focus. */
+  :root { --selection-column: 40px; }
+  .data-table.configurable-table :is(thead, tbody, tfoot) .selection-cell { width: 40px; min-width: 40px; padding: 0; }
+  .configurable-table .row-selection-controls { position: relative; justify-content: flex-end; gap: 0; padding-right: 4px; }
+  .data-table .row-selection-controls > .hit-check { justify-content: center; width: 24px; height: 24px; }
+  .configurable-table .row-order-handle-spacer { display: none; }
+  .data-table .row-selection-controls input { margin: 0; }
+  .configurable-table .row-order-handle { position: absolute; left: 0; top: 0; width: 14px; padding: 0; opacity: 0; }
+  .configurable-table tr:hover .row-order-handle, .configurable-table .row-order-handle:is(:focus-visible, :active, [aria-pressed="true"]) { opacity: 1; }
+  .database-group-header > .group-selection-controls { margin-left: -8px; }
+
+  /* Long text is cropped at the cell's edge, without an ellipsis. */
+  .data-table :is(td, th, a, button, span, strong) { text-overflow: clip !important; }
+  .configurable-table tbody td.sticky-col-lead { padding-right: 0; }
+  .configurable-table tbody td.sticky-col-lead .row-title-link { margin-right: 0; padding-right: 0; }
+
+  /* Hover buttons lie over the content instead of keeping room for themselves. */
+  .data-table :is(.row-title-link, .link-cell) { position: relative; }
+  .data-table :is(.row-open-mark, .link-cell-edit) { position: absolute; right: 0; top: 50%; translate: 0 -50%; background: var(--surface); }
+  .data-table .row-open-mark { box-sizing: content-box; padding: 4px 6px; }
+  .data-table .row-selected :is(.row-open-mark, .link-cell-edit) { background: var(--blue-light); }
+
+  /* Numbers: right-aligned in header, rows and sums. Flowplan marks only the
+     header with the field, so the column is found by its position. Another
+     number field: repeat these rules with its id. */
+  .data-table thead th[data-field-id="stuck_day"] > button { justify-content: flex-end; text-align: right; }
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(3)) :is(tbody, tfoot) td:nth-child(3),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(4)) :is(tbody, tfoot) td:nth-child(4),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(5)) :is(tbody, tfoot) td:nth-child(5),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(6)) :is(tbody, tfoot) td:nth-child(6),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(7)) :is(tbody, tfoot) td:nth-child(7),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(8)) :is(tbody, tfoot) td:nth-child(8),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(9)) :is(tbody, tfoot) td:nth-child(9),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(10)) :is(tbody, tfoot) td:nth-child(10),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(11)) :is(tbody, tfoot) td:nth-child(11),
+  .data-table:has(thead th[data-field-id="stuck_day"]:nth-child(12)) :is(tbody, tfoot) td:nth-child(12) { text-align: right; }
+  .data-table .column-calculation-cell { justify-content: inherit; }
+
+  /* "See more" stands beside "New row". */
+  .table-pager { margin-inline-start: 0; gap: 8px; }
+  .table-pager button.load-more { color: var(--blue); font-weight: 600; }
+
+  /* Dashboards show the figures: the value table, CSV button, help text and
+     source line stay in the database's own chart view. */
+  .dashboard :is(.chart-table-scroll, .chart-note, .chart-actions, .chart-pagination, .chart-heading) { display: none; }
+  .dashboard-number > small.dashboard-muted { display: none; }
+  .dashboard-tile .chart-scroll { padding: 0; }
+  .dashboard .column-calculations { display: none; }
+  /* Their figures start right below the title, the Edit button beside it. */
+  .page-content:has(.dashboard) :is(.page-header-actions, .page-properties.empty) { display: none; }
+  .page-content:has(.dashboard) .document-header :is(.page-title, .large-page-icon) { margin-bottom: 16px; }
+  .dashboard-toolbar { position: relative; align-self: flex-end; margin-top: -49px; }
+}
+
+/* "See more" / "Show less" on every width: phones use the same pager. A
+   group's own one stays in sight when the table scrolls sideways. */
+.ox-group-more > td { overflow: visible; padding: 0; background: none; }
+.ox-group-more .table-pager { position: sticky; left: 0; width: max-content; min-height: 32px; padding-inline-start: 8px; }
+.table-pager:has(.load-more) { margin-inline-start: 0; gap: 8px; }
+.table-pager .load-more { color: var(--blue); font-weight: 600; }
+.phone-cards .table-pager .load-more { min-height: 44px; padding-inline: 8px; }
+
+/* Calendar entries: the title on up to two lines, then one property a line.
+   Colour means the status and nothing else: a flat fill, no edge or outline.
+   Without a status the entry is a plain grey card. */
+.calendar-chip, .calendar-agenda-item {
+  --ox-tone: var(--muted);
+  position: relative; border-radius: 6px;
+  background: color-mix(in srgb, var(--ox-tone) 12%, var(--bg));
+}
+.ox-status { background: color-mix(in srgb, var(--ox-tone) 20%, var(--bg)); }
+.ox-status-gray { --ox-tone: #858b98; }
+.ox-status-blue { --ox-tone: #2f73d8; }
+.ox-status-yellow { --ox-tone: #d6a100; }
+.ox-status-orange { --ox-tone: #dd6b20; }
+.ox-status-green { --ox-tone: #2f9560; }
+.ox-status-red { --ox-tone: #d04848; }
+.ox-status-purple { --ox-tone: #8257d6; }
+.ox-status-pink { --ox-tone: #d1508f; }
+.ox-status-teal { --ox-tone: #1f938f; }
+/* Done steps back, still readable. */
+.ox-done { background: color-mix(in srgb, var(--ox-tone) 9%, var(--bg)); }
+.ox-done .ox-calendar-title { color: var(--secondary); font-weight: 400; }
+.calendar-chip .calendar-event, .calendar-agenda-event { background: none; color: var(--text); }
+.calendar-event:has(.ox-calendar-title) { white-space: normal; padding: 5px 8px; }
+.calendar-agenda-event { white-space: normal; }
+.ox-calendar-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  overflow-wrap: anywhere; font-size: var(--text-sm); font-weight: 600; line-height: 1.35;
+}
+.ox-calendar-lines { display: grid; gap: 1px; margin-top: 3px; font-size: var(--text-xs); line-height: 1.5; color: var(--secondary); }
+.ox-calendar-lines:empty { display: none; }
+.ox-calendar-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.ox-calendar-line > svg { flex: 0 0 14px; width: 14px; height: 12px; opacity: .75; }
+.ox-calendar-line > .ox-status-icon { height: 14px; opacity: 1; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ox-calendar-value { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ox-calendar-value :is(.tags, .person-cell) { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; min-width: 0; }
+.ox-calendar-value .avatar { flex: none; width: 14px; height: 14px; font-size: 7px; }
+.ox-calendar-more { flex: none; }
+.ox-calendar-status { font-weight: 600; color: color-mix(in srgb, var(--ox-tone) 40%, var(--text)); }
+.calendar-agenda-item .ox-calendar-title { font-size: var(--text-base); }
+.calendar-agenda-item .ox-calendar-lines { font-size: var(--text-sm); }
+/* The weekdays stay in sight while the page scrolls. A box that scrolls
+   sideways would hold them back, so the month shrinks to fit instead. */
+.calendar-scroll { overflow: visible; }
+.calendar-grid { min-width: 0; }
+.calendar-grid > .weekday { position: sticky; top: 0; z-index: 3; }
+/* The date button lies over the entry on hover or focus, not beside it. */
+@media (hover: hover) {
+  .calendar-chip:has(.ox-calendar-title) > .calendar-edit { position: absolute; top: 2px; right: 2px; background: var(--bg); border-radius: 4px; opacity: 0; }
+  .calendar-chip:is(:hover, :focus-within) > .calendar-edit { opacity: 1; }
+}
+/* Value tables under charts: totals line up with the buttons beside them. */
+.chart-data td { vertical-align: middle; }
+/* "tháng 12 năm 2026" is a heading here. */
+.calendar-nav :is(h2, h3, strong)::first-letter { text-transform: uppercase; }
