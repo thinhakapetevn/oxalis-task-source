@@ -111,6 +111,12 @@ export function patchCalendar(s) {
   s = once(s, `(onSchedule:${id},onView:${id},titleText:${id},readOnlyFields:${id})([\\w$:,]{0,80}\\}\\))`, "$1,oxEntry$2", "calendar input");
   s = once(s, `(function ${id}\\((${id}),${id},${id}="grid"\\)\\{.{0,300}?"calendar-agenda-item":"calendar-chip"\\} \\$\\{.{0,60}?"occurrence":""\\})`,
     (_, head, row) => `${head}\${oxEntry?oxEntry(${row}).className:""}`, "calendar colour");
+  // A month's day number creates a record; say so on the button itself.
+  s = once(s, `(\\("button",\\{className:)((${id})\\.date===${id}\\?"today calendar-today":"")(,"aria-current":.{0,140}?onClick:\\(\\)=>(${id})\\?${id}\\(\\3\\.date\\):(${id})&&)(.{0,900}?"aria-label":(${id})\\(\`.{0,24}? am \\$\\{(${id})\\()`,
+    (_, open, today, day, middle, compact, canEdit, after, t, label) => {
+      const text = `${t}(\`Neuer Eintrag am \${${label}(${day}.date)}\`,\`New record on \${${label}(${day}.date)}\`)`;
+      return `${open}(${today})+(${canEdit}&&!${compact}?" ox-day-add":""),title:${canEdit}&&!${compact}?${text}:void 0,"aria-label":${canEdit}&&!${compact}?${text}:void 0${middle}${after}`;
+    }, "calendar day add");
   return once(s, `(function ${id}\\((${id}),${id},(${id})="grid"\\)\\{.{0,2200}?)(${id}\\(\\2\\))\\]\\}\\)(,${id}&&"agenda"===\\3&&(\\(0,${id}\\.jsx)\\))`,
     (_, before, row, variant, title, after, jsx) =>
       `${before}"mini"===${variant}?${title}:${jsx})("span",{className:"ox-calendar-title",children:${title}}),` +
