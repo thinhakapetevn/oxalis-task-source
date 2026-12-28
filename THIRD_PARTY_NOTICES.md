@@ -63,3 +63,11 @@ Flowplan's own editors for Word, Excel and PowerPoint files build on these npm p
 - **SuperDoc** (`superdoc`, version 1.x), text documents: GNU Affero General Public License 3.0, <https://github.com/superdoc/docx-editor>
 
 Each package contains its licence text.
+
+## modern-screenshot (added by Oxalis Task)
+
+`dense/ox-screenshot.js` is the unchanged ES module of modern-screenshot 4.7.0, used for the screenshot in the feedback form.
+
+- Project: qq15725/modern-screenshot, <https://github.com/qq15725/modern-screenshot>
+- Copyright (c) 2021-present wxm
+- Licence: MIT License – the full text is in [`dense/ox-screenshot.LICENSE.txt`](dense/ox-screenshot.LICENSE.txt).

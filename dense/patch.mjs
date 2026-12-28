@@ -21,7 +21,7 @@ const newLogin = '"Mit Oxalis-E-Mail anmelden","Sign in with Oxalis email"';
 const chunks = join(root, "static/chunks");
 const main = readdirSync(chunks).filter((f) => f.endsWith(".css") && readFileSync(join(chunks, f), "utf8").includes(".database-group-header{"));
 if (main.length !== 1) throw new Error(`Expected one main stylesheet, found ${main.length}`);
-const extra = readFileSync(new URL("./dense.css", import.meta.url), "utf8");
+const extra = readFileSync(new URL("./dense.css", import.meta.url), "utf8") + "\n" + readFileSync(new URL("./feedback.css", import.meta.url), "utf8");
 const css = readFileSync(join(chunks, main[0]), "utf8") + "\n" + extra + "\n" + animalCSS() + "\n" + statusCSS();
 const name = `oxalis-${createHash("sha256").update(css).digest("hex").slice(0, 12)}.css`;
 writeFileSync(join(chunks, main[0]), css);
