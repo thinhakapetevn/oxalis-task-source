@@ -6,5 +6,5 @@ COPY InterTabular.woff2 /app/public/fonts/InterTabular.woff2
 COPY ox-feedback.mjs /app/ox-feedback.mjs
 COPY ox-screenshot.js /app/public/ox/screenshot.js
 COPY ox-screenshot.LICENSE.txt /app/public/ox/screenshot.LICENSE.txt
-ENV OX_BUILD=dense30
+ENV OX_BUILD=dense31
 RUN node /tmp/dense/patch.mjs && node /tmp/dense/i18n-vi.mjs && node /tmp/dense/feedback-patch.mjs && node /tmp/dense/brand-patch.mjs && rm -r /tmp/dense
